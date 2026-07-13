@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad y uso adecuado de redes sociales</title>
+    <!-- Fuentes e iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librerías externas necesarias -->
+    <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ========== ESTILOS GENERALES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --azul-principal: #2563EB;
+            --azul-claro: #3B82F6;
+            --verde-exito: #10B981;
+            --rojo-error: #EF4444;
+            --amarillo-aviso: #F59E0B;
+            --gris-texto: #4B5563;
+            --gris-claro: #F3F4F6;
+            --blanco: #FFFFFF;
+            --sombra: 0 10px 25px -5px rgba(37, 99, 235, 0.15);
+            --sombra-fuerte: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #BFDBFE 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--gris-texto);
+        }
+
+        /* ========== CONTENEDOR PRINCIPAL ========== */
+        .contenedor {
+            width: 100%;
+            max-width: 700px;
+            background-color: var(--blanco);
+            border-radius: 16px;
+            box-shadow: var(--sombra-fuerte);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: aparecer 0.5s ease-out;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cabecera {
+            background: linear-gradient(90deg, var(--azul-principal), var(--azul-claro));
+            color: var(--blanco);
+            padding: 25px;
+            text-align: center;
+        }
+
+        .cabecera h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .cabecera p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .cuerpo {
+            padding: 30px;
+        }
+
+        /* ========== PANTALLAS ========== */
+        .pantalla {
+            display: none;
+            animation: transicion 0.4s ease;
+        }
+
+        .pantalla.activa {
+            display: block;
+        }
+
+        @keyframes transicion {
+            from { opacity: 0; transform: translateX(15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ========== FORMULARIO INICIO ========== */
+        .form-grupo {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #1F2937;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--azul-principal);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        /* ========== BOTONES ========== */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .btn-primario {
+            background-color: var(--azul-principal);
+            color: var(--blanco);
+            width: 100%;
+        }
+
+        .btn-primario:hover {
+            background-color: #1D4ED8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-secundario {
+            background-color: var(--gris-claro);
+            color: #1F2937;
+        }
+
+        .btn-secundario:hover {
+            background-color: #E5E7EB;
+        }
+
+        .btn-exito {
+            background-color: var(--verde-exito);
+            color: white;
+        }
+
+        .btn-exito:hover {
+            background-color: #059669;
+        }
+
+        .grupo-botones {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        /* ========== BARRA DE PROGRESO Y TIEMPO ========== */
+        .info-superior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .progreso-contenedor {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .progreso-texto {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .progreso-barra {
+            height: 8px;
+            background-color: var(--gris-claro);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progreso-valor {
+            height: 100%;
+            background: linear-gradient(90deg, var(--azul-principal), var(--azul-claro));
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 4px;
+        }
+
+        .tiempo-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: #DC2626;
+            background-color: #FEF2F2;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        /* ========== PREGUNTAS Y OPCIONES ========== */
+        .pregunta-texto {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        .opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .opcion {
+            padding: 15px 18px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 400;
+        }
+
+        .opcion:hover:not(.seleccionada) {
+            border-color: var(--azul-claro);
+            background-color: #EFF6FF;
+            transform: translateX(4px);
+        }
+
+        .opcion.seleccionada.correcta {
+            border-color: var(--verde-exito);
+            background-color: #ECFDF5;
+            color: #065F46;
+        }
+
+        .opcion.seleccionada.incorrecta {
+            border-color: var(--rojo-error);
+            background-color: #FEF2F2;
+            color: #991B1B;
+        }
+
+        .icono-respuesta {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* ========== RETROALIMENTACIÓN ========== */
+        .retroalimentacion {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            animation: aparecer 0.3s ease;
+        }
+
+        .retroalimentacion.correcta {
+            background-color: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+        }
+
+        .retroalimentacion.incorrecta {
+            background-color: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+
+        /* ========== RESULTADOS ========== */
+        .resultado-titulo {
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #111827;
+        }
+
+        .datos-resultado {
+            background-color: var(--gris-claro);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .datos-resultado p {
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        .porcentaje-circulo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px auto;
+            position: relative;
+            background: conic-gradient(var(--azul-principal) 0%, #E5E7EB 0%);
+        }
+
+        .porcentaje-interior {
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .mensaje-final {
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .mensaje-excelente {
+            background-color: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+        }
+
+        .mensaje-bueno {
+            background-color: #FFFBEB;
+            border: 1px solid #FDE68A;
+            color: #92400E;
+        }
+
+        .mensaje-malo {
+            background-color: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+
+        /* ========== RESPONSIVIDAD ========== */
+        @media (max-width: 500px) {
+            .cabecera h1 {
+                font-size: 1.2rem;
+            }
+
+            .cuerpo {
+                padding: 20px;
+            }
+
+            .pregunta-texto {
+                font-size: 1.05rem;
+            }
+
+            .grupo-botones {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <!-- Cabecera -->
+        <div class="cabecera">
+            <h1>Seguridad y uso adecuado de redes sociales</h1>
+            <p>Aprende y evalúa tus conocimientos en ciberseguridad</p>
+        </div>
+
+        <div class="cuerpo">
+            <!-- Pantalla 1: Ingreso de nombre -->
+            <div class="pantalla activa" id="pantalla-inicio">
+                <div class="form-grupo">
+                    <label for="nombre">Ingresa tu nombre completo:</label>
+                    <input type="text" id="nombre" placeholder="Ej: María López" required>
+                </div>
+                <button class="btn btn-primario" onclick="iniciarEvaluacion()">
+                    <i class="fa-solid fa-play"></i> Comenzar evaluación
+                </button>
+            </div>
+
+            <!-- Pantalla 2: Cuestionario -->
+            <div class="pantalla" id="pantalla-preguntas">
+                <div class="info-superior">
+                    <div class="progreso-contenedor">
+                        <div class="progreso-texto">Pregunta <span id="numero-pregunta">1</span> de 10</div>
+                        <div class="progreso-barra">
+                            <div class="progreso-valor" id="barra-progreso"></div>
+                        </div>
+                    </div>
+                    <div class="tiempo-contenedor">
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="cronometro">10:00</span>
+                    </div>
+                </div>
+
+                <div class="pregunta-texto" id="texto-pregunta"></div>
+                <div class="opciones" id="contenedor-opciones"></div>
+                <div class="retroalimentacion" id="area-retroalimentacion"></div>
+
+                <button class="btn btn-primario" id="boton-siguiente" onclick="siguientePregunta()" style="display: none;">
+                    Siguiente <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Pantalla 3: Resultados -->
+            <div class="pantalla" id="pantalla-resultados">
+                <h2 class="resultado-titulo">📋 Resultados de la evaluación</h2>
+                <div class="datos-resultado" id="datos-resultado">
+                    <!-- Aquí se insertan los resultados dinámicamente -->
+                </div>
+                <div class="porcentaje-circulo" id="circulo-porcentaje">
+                    <div class="porcentaje-interior" id="valor-porcentaje">0%</div>
+                </div>
+                <div class="mensaje-final" id="mensaje-final"></div>
+                <div class="grupo-botones">
+                    <button class="btn btn-secundario" onclick="reiniciarEvaluacion()">
+                        <i class="fa-solid fa-redo"></i> Repetir evaluación
+                    </button>
+                    <button class="btn btn-primario" onclick="imprimirResultados()">
+                        <i class="fa-solid fa-print"></i> Imprimir
+                    </button>
+                    <button class="btn btn-exito" onclick="descargarPDF()">
+                        <i class="fa-solid fa-download"></i> Descargar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== VARIABLES GLOBALES ==========
+        let nombreUsuario = "";
+        let preguntasSeleccionadas = [];
+        let preguntaActual = 0;
+        let respuestasCorrectas = 0;
+        let tiempoRestante = 10 * 60; // 10 minutos en segundos
+        let intervaloCronometro;
+        let evaluacionFinalizada = false;
+
+        // ========== BANCO DE PREGUNTAS (20 en total) ==========
+        const bancoPreguntas = [
+            {
+                pregunta: "¿Cuál de las siguientes opciones describe mejor el 'phishing'?",
+                opciones: [
+                    "Un software que protege tu equipo de virus",
+                    "Una técnica para engañar y obtener información confidencial",
+                    "Una forma de cifrar tus mensajes en redes sociales",
+                    "Una herramienta para aumentar la seguridad de tu cuenta"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué característica debe tener una contraseña segura?",
+                opciones: [
+                    "Contener solo letras minúsculas",
+                    "Ser corta y fácil de recordar",
+                    "Combinar letras, números y símbolos, sin información personal",
+                    "Usar la misma contraseña para todas tus cuentas"
+                ],
+                correcta: 2
+            },
+            {
+                pregunta: "¿Qué es la autenticación en dos pasos?",
+                opciones: [
+                    "Ingresar tu contraseña dos veces",
+                    "Un sistema que pide dos formas de verificación para acceder",
+                    "Tener dos cuentas en la misma red social",
+                    "Cambiar tu contraseña cada dos meses"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué debes hacer si recibes un mensaje con un enlace de un remitente desconocido?",
+                opciones: [
+                    "Abrirlo inmediatamente para ver de qué se trata",
+                    "Reenviarlo a todos tus contactos",
+                    "No abrirlo y eliminarlo",
+                    "Hacer clic pero sin ingresar datos"
+                ],
+                correcta: 2
+            },
+            {
+                pregunta: "¿Qué es la ingeniería social?",
+                opciones: [
+                    "Un método para mejorar la velocidad de internet",
+                    "Técnicas para manipular a las personas y obtener información",
+                    "Una rama de la ingeniería de redes informáticas",
+                    "Un sistema de seguridad avanzado"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué información es recomendable NO compartir en redes sociales?",
+                opciones: [
+                    "Tus gustos musicales",
+                    "Tu dirección exacta y horarios de salida",
+                    "Fotos de paisajes",
+                    "Opiniones sobre temas generales"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué es el ciberacoso?",
+                opciones: [
+                    "Jugar videojuegos en línea",
+                    "El uso de redes para molestar, amenazar o humillar a otra persona",
+                    "Compartir fotos de amigos con su permiso",
+                    "Comentar publicaciones de forma respetuosa"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué función tienen las opciones de privacidad en las redes sociales?",
+                opciones: [
+                    "Aumentar la cantidad de seguidores",
+                    "Controlar quién puede ver tu información y publicaciones",
+                    "Mejorar la calidad de las fotos que subes",
+                    "Acelerar la carga de la aplicación"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué es el malware?",
+                opciones: [
+                    "Software diseñado para dañar o acceder sin permiso a un equipo",
+                    "Un programa que limpia tu computadora",
+                    "Una herramienta para editar imágenes",
+                    "Un tipo de conexión a internet segura"
+                ],
+                correcta: 0
+            },
+            {
+                pregunta: "¿Cuál es una buena práctica para proteger tu cuenta?",
+                opciones: [
+                    "Compartir tu contraseña con amigos cercanos",
+                    "Mantener actualizada la aplicación y usar contraseñas únicas",
+                    "Dejar la sesión iniciada en equipos públicos",
+                    "Responder mensajes pidiendo tu contraseña"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué debes hacer si crees que tu cuenta fue hackeada?",
+                opciones: [
+                    "No hacer nada y esperar a que se solucione solo",
+                    "Cambiar inmediatamente la contraseña y activar medidas de seguridad",
+                    "Crear otra cuenta nueva y olvidar la anterior",
+                    "Compartir la situación en redes sociales para que te ayuden"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué significa que una red social tenga 'cifrado de extremo a extremo'?",
+                opciones: [
+                    "Los mensajes solo pueden ser leídos por el remitente y el destinatario",
+                    "Los mensajes se borran automáticamente después de 24 horas",
+                    "Se puede acceder a los mensajes desde cualquier dispositivo",
+                    "Los mensajes no pueden ser enviados si hay mala conexión"
+                ],
+                correcta: 0
+            },
+            {
+                pregunta: "¿Por qué no debes aceptar solicitudes de amistad de personas que no conoces?",
+                opciones: [
+                    "Porque llenan tu lista de contactos",
+                    "Porque pueden tener malas intenciones y acceder a tu información",
+                    "Porque consumen espacio en tu celular",
+                    "Porque no publican contenido interesante"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué información es segura compartir en tu perfil público?",
+                opciones: [
+                    "Tu número de teléfono personal",
+                    "El nombre de tu mascota o aficiones",
+                    "El lugar donde estudias y vives",
+                    "Tu fecha de nacimiento completa"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Qué es un certificado de seguridad en sitios web?",
+                opciones: [
+                    "Un documento que garantiza que el sitio es seguro y cifra datos",
+                    "Un permiso para publicar contenido en redes sociales",
+                    "Un archivo que se descarga para ver videos",
+                    "Un sistema para acelerar la navegación"
+                ],
+                correcta: 0
+            },
+            {
+                pregunta: "¿Qué debes revisar antes de ingresar tus datos en una página web?",
+                opciones: [
+                    "Que tenga muchos anuncios",
+                    "Que la dirección empiece por HTTPS y tenga el icono de candado",
+                    "Que tenga colores llamativos",
+                    "Que sea muy popular"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Cómo puedes detectar un mensaje fraudulento?",
+                opciones: [
+                    "Tiene errores de ortografía, pide datos urgentes y remitente desconocido",
+                    "Tiene un diseño muy profesional y bonito",
+                    "Te felicita por haber ganado un premio sin participar",
+                    "Las opciones A y C son correctas"
+                ],
+                correcta: 3
+            },
+            {
+                pregunta: "¿Qué riesgo corres al publicar tu ubicación en tiempo real?",
+                opciones: [
+                    "Ningún riesgo, es útil para que sepan dónde estás",
+                    "Personas malintencionadas pueden saber dónde te encuentras",
+                    "Aumenta la velocidad de tu internet",
+                    "Mejora la visibilidad de tu perfil"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Cuál es la mejor forma de denunciar contenido inapropiado o acoso?",
+                opciones: [
+                    "Ignorarlo y no hacer nada",
+                    "Usar las herramientas de denuncia oficiales de la plataforma",
+                    "Responder con insultos para defenderte",
+                    "Compartirlo con más personas para que lo vean"
+                ],
+                correcta: 1
+            },
+            {
+                pregunta: "¿Por qué es importante cerrar sesión cuando usas equipos compartidos?",
+                opciones: [
+                    "Para ahorrar batería al equipo",
+                    "Para que nadie más pueda acceder a tu cuenta después de ti",
+                    "Para que el equipo funcione más rápido",
+                    "Porque es obligatorio según la ley"
+                ],
+                correcta: 1
+            }
+        ];
+
+        // ========== FUNCIONES DE AUDIO CON WEB AUDIO API ==========
+        function reproducirSonidoCorrecto() {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.2);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + 0.4);
+        }
+
+        function reproducirSonidoIncorrecto() {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(349.23, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(261.63, audioCtx.currentTime + 0.3);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + 0.5);
+        }
+
+        // ========== FUNCIONES PRINCIPALES ==========
+        function iniciarEvaluacion() {
+            nombreUsuario = document.getElementById("nombre").value.trim();
+            if (!nombreUsuario) {
+                alert("Por favor ingresa tu nombre para continuar");
+                return;
+            }
+            // Seleccionar 10 preguntas aleatorias
+            preguntasSeleccionadas = [...bancoPreguntas].sort(() => 0.5 - Math.random()).slice(0, 10);
+            preguntaActual = 0;
+            respuestasCorrectas = 0;
+            evaluacionFinalizada = false;
+            cambiarPantalla("pantalla-preguntas");
+            cargarPregunta();
+            iniciarCronometro();
+        }
+
+        function cambiarPantalla(idPantalla) {
+            document.querySelectorAll(".pantalla").forEach(p => p.classList.remove("activa"));
+            document.getElementById(idPantalla).classList.add("activa");
+        }
+
+        function cargarPregunta() {
+            const pregunta = preguntasSeleccionadas[preguntaActual];
+            document.getElementById("numero-pregunta").textContent = preguntaActual + 1;
+            document.getElementById("texto-pregunta").textContent = pregunta.pregunta;
+            document.getElementById("barra-progreso").style.width = `${((preguntaActual + 1) / 10) * 100}%`;
+            document.getElementById("area-retroalimentacion").style.display = "none";
+            document.getElementById("boton-siguiente").style.display = "none";
+
+            // Generar opciones
+            const contenedor = document.getElementById("contenedor-opciones");
+            contenedor.innerHTML = "";
+            pregunta.opciones.forEach((texto, indice) => {
+                const opcion = document.createElement("div");
+                opcion.className = "opcion";
+                opcion.innerHTML = `
+                    <span>${texto}</span>
+                    <span class="icono-respuesta"></span>
+                `;
+                opcion.onclick = () => seleccionarRespuesta(indice, opcion);
+                contenedor.appendChild(opcion);
+            });
+        }
+
+        function seleccionarRespuesta(indiceSeleccionado, elementoOpcion) {
+            // Bloquear selección después de elegir
+            document.querySelectorAll(".opcion").forEach(op => op.style.pointerEvents = "none");
+            const pregunta = preguntasSeleccionadas[preguntaActual];
+            const esCorrecta = indiceSeleccionado === pregunta.correcta;
+            const areaRetro = document.getElementById("area-retroalimentacion");
+
+            if (esCorrecta) {
+                elementoOpcion.classList.add("seleccionada", "correcta");
+                elementoOpcion.querySelector(".icono-respuesta").textContent = "✔";
+                respuestasCorrectas++;
+                reproducirSonidoCorrecto();
+                areaRetro.className = "retroalimentacion correcta";
+                areaRetro.innerHTML = `<i class="fa-solid fa-check-circle"></i> ¡Correcto! Excelente respuesta.`;
+            } else {
+                elementoOpcion.classList.add("seleccionada", "incorrecta");
+                elementoOpcion.querySelector(".icono-respuesta").textContent = "✖";
+                reproducirSonidoIncorrecto();
+                const opcionCorrecta = document.querySelectorAll(".opcion")[pregunta.correcta];
+                opcionCorrecta.classList.add("seleccionada", "correcta");
+                opcionCorrecta.querySelector(".icono-respuesta").textContent = "✔";
+                areaRetro.className = "retroalimentacion incorrecta";
+                areaRetro.innerHTML = `<i class="fa-solid fa-times-circle"></i> Incorrecto. La respuesta correcta es: <strong>${pregunta.opciones[pregunta.correcta]}</strong>`;
+            }
+
+            areaRetro.style.display = "block";
+            document.getElementById("boton-siguiente").style.display = "inline-flex";
+        }
+
+        function siguientePregunta() {
+            preguntaActual++;
+            if (preguntaActual < 10) {
+                cargarPregunta();
+            } else {
+                finalizarEvaluacion();
+            }
+        }
+
+        function iniciarCronometro() {
+            tiempoRestante = 10 * 60;
+            clearInterval(intervaloCronometro);
+            intervaloCronometro = setInterval(() => {
+                tiempoRestante--;
+                const minutos = Math.floor(tiempoRestante / 60);
+                const segundos = tiempoRestante % 60;
+                document.getElementById("cronometro").textContent = 
+                    `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+                if (tiempoRestante <= 0) {
+                    clearInterval(intervaloCronometro);
+                    finalizarEvaluacion();
+                }
+            }, 1000);
+        }
+
+        function finalizarEvaluacion() {
+            if (evaluacionFinalizada) return;
+            evaluacionFinalizada = true;
+            clearInterval(intervaloCronometro);
+            cambiarPantalla("pantalla-resultados");
+            const porcentaje = Math.round((respuestasCorrectas / 10) * 100);
+            const fechaActual = new Date().toLocaleDateString('es-ES');
+            const horaActual = new Date().toLocaleTimeString('es-ES');
+
+            // Insertar datos
+            document.getElementById("datos-resultado").innerHTML = `
+                <p><strong>Nombre:</strong> ${nombreUsuario}</p>
+                <p><strong>Fecha:</strong> ${fechaActual}</p>
+                <p><strong>Hora:</strong> ${horaActual}</p>
+                <p><strong>Preguntas respondidas:</strong> 10</p>
+                <p><strong>Respuestas correctas:</strong> ${respuestasCorrectas}</p>
+                <p><strong>Respuestas incorrectas:</strong> ${10 - respuestasCorrectas}</p>
+                <p><strong>Puntaje obtenido:</strong> ${porcentaje}%</p>
+            `;
+
+            // Actualizar círculo de porcentaje
+            document.getElementById("valor-porcentaje").textContent = `${porcentaje}%`;
+            document.getElementById("circulo-porcentaje").style.background = 
+                `conic-gradient(var(--azul-principal) ${porcentaje}%, #E5E7EB ${porcentaje}%)`;
+
+            // Mensaje final
+            const mensaje = document.getElementById("mensaje-final");
+            if (porcentaje >= 90) {
+                mensaje.className = "mensaje-final mensaje-excelente";
+                mensaje.innerHTML = "🟢 Excelente. Demuestras un excelente conocimiento sobre seguridad en redes sociales.";
+                lanzarConfeti();
+            } else if (porcentaje >= 70) {
+                mensaje.className = "mensaje-final mensaje-bueno";
+                mensaje.innerHTML = "🟡 Buen trabajo. Continúa reforzando algunos conceptos.";
+            } else {
+                mensaje.className = "mensaje-final mensaje-malo";
+                mensaje.innerHTML = "🔴 Necesitas repasar el material antes de volver a intentarlo.";
+            }
+        }
+
+        function lanzarConfeti() {
+            confetti({
+                particleCount: 200,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#2563EB', '#10B981', '#F59E0B', '#EF4444']
+            });
+        }
+
+        function reiniciarEvaluacion() {
+            cambiarPantalla("pantalla-inicio");
+            document.getElementById("nombre").value = "";
+        }
+
+        function imprimirResultados() {
+            window.print();
+        }
+
+        function descargarPDF() {
+            const elemento = document.getElementById("pantalla-resultados");
+            const opciones = {
+                margin: 1,
+                filename: `Resultado_Seguridad_Redes_${nombreUsuario.replace(/\s/g, '_')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'cm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opciones).from(elemento).save();
+        }
+    </script>
+</body>
+</html>
